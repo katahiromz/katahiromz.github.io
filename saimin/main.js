@@ -3486,7 +3486,8 @@ document.addEventListener('DOMContentLoaded', function(){
 		ctx.clip();
 
 		// 背景をクリア
-		ctx.clearRect(px, py, dx, dy);
+		ctx.fillStyle = SAI_color_get_1st();
+		ctx.fillRect(px, py, dx, dy);
 
 		// 画面の大きさを考慮する。
 		let minxy = Math.min(dx, dy), maxxy = Math.max(dx, dy);
@@ -3498,9 +3499,8 @@ document.addEventListener('DOMContentLoaded', function(){
 		const counter = -SAI_get_tick_count() * 0.8;
 
 		let a = maxxy * 0.06;
-		ctx.strokeStyle = "red";
 		ctx.lineWidth = minxy * 0.005;
-		ctx.fillStyle = "white";
+		ctx.fillStyle = SAI_color_get_2nd();
 		let count = 20;
 		let ary0 = [];
 		for (let theta = 0; theta < (2 * Math.PI) * count; theta += 0.1) {
