@@ -2892,7 +2892,7 @@ document.addEventListener('DOMContentLoaded', function(){
 	}
 
 	// 錯視の核となる色パターン。「黒 - 黄 - 白 - 青」などの非対称な輝度ステップが回転錯視を生む。
-	const sai_snake_colors = ['#000000', '#FFFF00', '#FFFFFF', '#0000FF'];
+	const sai_snake_colors = ['#000000', '#FFCC00', '#FFFFFF', '#0066FF'];
 
 	// ヘビの回転錯視を描画する。
 	function SAI_draw_snake(ctx, centerX, centerY, radius, numSegments, counter, startAngleOffset){
