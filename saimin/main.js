@@ -1,7 +1,7 @@
 // 催眠アプリ「催眠くらくら」のJavaScriptのメインコード。
 // 暗号名はKraKra。
 
-const sai_VERSION = '3.9.4'; // KraKraバージョン番号。
+const sai_VERSION = '3.9.5'; // KraKraバージョン番号。
 const sai_DEBUGGING = false; // デバッグ中か？
 let sai_FPS = 0; // 実測フレームレート。
 let sai_vibrating = false; // 振動中か？
@@ -2955,10 +2955,10 @@ document.addEventListener('DOMContentLoaded', function(){
 		for (let r = radius; r >= 0; r -= dr){
 			let offset = (i % 2) ? offsetCW : offsetCCW;
 			SAI_draw_snake(ctx2, radius / 2, radius / 2, r, S, counter, offset);
-			SAI_draw_snake(ctx2, 0, 0, r * 0.75, S, -counter * 0.7, offset);
-			SAI_draw_snake(ctx2, radius, 0, r * 0.75, S, -counter * 0.7, offset);
-			SAI_draw_snake(ctx2, radius, radius, r * 0.75, S, -counter * 0.7, offset);
-			SAI_draw_snake(ctx2, 0, radius, r * 0.75, S, -counter * 0.7, offset);
+			SAI_draw_snake(ctx2, 0, 0, r * 0.75, S, -counter * 1.7, offset);
+			SAI_draw_snake(ctx2, radius, 0, r * 0.75, S, -counter * 1.7, offset);
+			SAI_draw_snake(ctx2, radius, radius, r * 0.75, S, -counter * 1.7, offset);
+			SAI_draw_snake(ctx2, 0, radius, r * 0.75, S, -counter * 1.7, offset);
 			++i;
 		}
 
