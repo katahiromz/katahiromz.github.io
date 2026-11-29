@@ -35,7 +35,7 @@ const SAI_on_keydown_message = function(e){
 // ドキュメントの読み込みが完了（DOMContentLoaded）されたら無名関数が呼び出される。
 document.addEventListener('DOMContentLoaded', function(){
 	// 変数を保護するため、関数内部に閉じ込める。
-	const sai_NUM_TYPE = 23; // 「動画」の個数。
+	const sai_NUM_TYPE = 24; // 「動画」の個数。
 	let sai_screen_width = 0; // スクリーンの幅（ピクセル単位）を覚えておく。
 	let sai_screen_height = 0; // スクリーンの高さ（ピクセル単位）を覚えておく。
 	let sai_pic_type = 0; // 映像の種類を表す整数値。
@@ -3476,6 +3476,70 @@ document.addEventListener('DOMContentLoaded', function(){
 		ctx.restore();
 	};
 
+	// 映像「動画23: ファルマーらせん」の描画。
+	const SAI_draw_pic_23 = (ctx, px, py, dx, dy) => {
+		ctx.save();
+
+		// クリッピングする
+		ctx.beginPath();
+		ctx.rect(px, py, dx, dy);
+		ctx.clip();
+
+		// 背景をクリア
+		ctx.clearRect(px, py, dx, dy);
+
+		// 画面の大きさを考慮する。
+		let minxy = Math.min(dx, dy), maxxy = Math.max(dx, dy);
+
+		// 中心点
+		let qx = px + dx * 0.5;
+		let qy = py + dy * 0.5;
+
+		const counter = -SAI_get_tick_count() * 0.8;
+
+		let a = maxxy * 0.06;
+		ctx.strokeStyle = "red";
+		ctx.lineWidth = minxy * 0.005;
+		ctx.fillStyle = "white";
+		let count = 20;
+		let ary0 = [];
+		for (let theta = 0; theta < (2 * Math.PI) * count; theta += 0.1) {
+			let t0 = theta;
+			let r = a * Math.sqrt(t0);
+			let x0 = qx - r * Math.cos(t0 + counter);
+			let y0 = qy - r * Math.sin(t0 + counter);
+			ary0.push([x0, y0]);
+		}
+		ary0 = ary0.reverse();
+		let ary1 = [];
+		for (let theta = 0; theta < (2 * Math.PI) * count + Math.PI; theta += 0.1) {
+			let t0 = theta;
+			let r = a * Math.sqrt(t0);
+			let x0 = qx + r * Math.cos(t0 + counter);
+			let y0 = qy + r * Math.sin(t0 + counter);
+			ary1.push([x0, y0]);
+		}
+		let ary = ary0;
+		ary = ary.concat(ary1);
+		ctx.beginPath();
+		let first = true;
+		for(let item of ary) {
+			if (first) {
+				first = false;
+				ctx.moveTo(item[0], item[1]);
+				SAI_draw_circle(ctx, item[0], item[1], 10);
+			} else {
+				ctx.lineTo(item[0], item[1]);
+			}
+		}
+		ctx.fill();
+
+		// フォーカス矢印を描画する。
+		SAI_draw_focus_arrows(ctx, qx, qy, dx, dy);
+
+		ctx.restore();
+	};
+
 	// カウントダウン映像の描画。
 	const SAI_draw_pic_count_down = function(ctx, px, py, dx, dy){
 		ctx.save(); // 現在の座標系やクリッピングなどを保存する。
@@ -3614,6 +3678,9 @@ document.addEventListener('DOMContentLoaded', function(){
 			break;
 		case 22:
 			SAI_draw_pic_22(ctx, px, py, dx, dy);
+			break;
+		case 23:
+			SAI_draw_pic_23(ctx, px, py, dx, dy);
 			break;
 		}
 	}
